@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { LoginPageFunctions } from '../Functions/LoginPageFunctions';
+import { LoginPageFunctions } from '../src/functions/login.functions';
 
 test('logs in with valid credentials', async ({ page }) => {
   const loginPage = new LoginPageFunctions(page);

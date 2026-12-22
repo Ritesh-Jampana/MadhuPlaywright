@@ -1,5 +1,5 @@
-import { Page } from "@playwright/test";
-import { LoginPageLocators } from "../Locators/LoginPageLocators";
+import type { Page } from '@playwright/test';
+import { LoginPageLocators } from '../locators/login.locators';
 
 export class LoginPageFunctions {
   constructor(private readonly page: Page) {}

@@ -1,12 +1,13 @@
+import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
 
 /**
- * Read environment variables from file.
- * https://github.com/motdotla/dotenv
+ * Local overrides live in .env (git-ignored, see .env.example).
+ * CI has no .env file, so it runs with the defaults below.
  */
-// import dotenv from 'dotenv';
-// import path from 'path';
-// dotenv.config({ path: path.resolve(__dirname, '.env') });
+if (existsSync('.env')) {
+  process.loadEnvFile('.env');
+}
 
 /**
  * See https://playwright.dev/docs/test-configuration.
@@ -26,8 +27,7 @@ export default defineConfig({
   /* Shared settings for all the projects below. See https://playwright.dev/docs/api/class-testoptions. */
   use: {
     /* Every page.goto('/...') starts from this address. */
-    baseURL: 'https://www.saucedemo.com',
-     headless: false,
+    baseURL: process.env.BASE_URL ?? 'https://www.saucedemo.com',
 
     /* SauceDemo marks elements with data-test="...", not Playwright's default data-testid="...". */
     testIdAttribute: 'data-test',
