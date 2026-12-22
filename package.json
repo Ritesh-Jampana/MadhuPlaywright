@@ -1,8 +1,7 @@
 {
   "name": "madhuplaywright",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "Playwright + TypeScript end-to-end tests for the SauceDemo web app, using the Page Object Model.",
   "scripts": {
     "test": "playwright test",
     "typecheck": "tsc --noEmit",

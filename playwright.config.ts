@@ -28,6 +28,8 @@ export default defineConfig({
   use: {
     /* Every page.goto('/...') starts from this address. */
     baseURL: process.env.BASE_URL ?? 'https://www.saucedemo.com',
+    /* Headless by default, so CI (which has no .env) stays headless. Set HEADLESS=false in .env to watch locally. */
+    headless: process.env.HEADLESS !== 'false',
 
     /* SauceDemo marks elements with data-test="...", not Playwright's default data-testid="...". */
     testIdAttribute: 'data-test',

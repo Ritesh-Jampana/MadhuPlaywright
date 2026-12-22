@@ -1,5 +1,13 @@
+import type { Locator, Page } from '@playwright/test';
+
 export class LoginPageLocators {
-  static readonly usernameInput = '#user-name';
-  static readonly passwordInput = '#password';
-  static readonly loginButton = '#login-button';
+  readonly username: Locator;
+  readonly password: Locator;
+  readonly loginButton: Locator;
+
+  constructor(page: Page) {
+    this.username = page.getByPlaceholder('Username');
+    this.password = page.getByPlaceholder('Password');
+    this.loginButton = page.getByRole('button', { name: 'Login' });
+  }
 }
