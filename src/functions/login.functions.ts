@@ -1,12 +1,13 @@
-import type { Page } from '@playwright/test';
-import { LoginPageLocators } from '../locators/login.locators';
+import { Page } from "@playwright/test";
+import { LoginPageLocators } from "../locators/login.locators";
 
 export class LoginPageFunctions {
   constructor(private readonly page: Page) {}
 
   async login(username: string, password: string): Promise<void> {
-    await this.page.locator(LoginPageLocators.usernameInput).fill(username);
-    await this.page.locator(LoginPageLocators.passwordInput).fill(password);
-    await this.page.locator(LoginPageLocators.loginButton).click();
+    const loginLocators = new LoginPageLocators(this.page);
+    await loginLocators.username.fill(username);
+    await loginLocators.password.fill(password);
+    await loginLocators.loginButton.click();
   }
 }
