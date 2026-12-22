@@ -2,7 +2,7 @@ import type { Page } from '@playwright/test';
 import { LoginPageLocators } from '../locators/login.locators';
 
 export class LoginPage {
-  private readonly locators: LoginPageLocators;
+  public readonly locators: LoginPageLocators;
 
   constructor(private readonly page: Page) {
     this.locators = new LoginPageLocators(page);
