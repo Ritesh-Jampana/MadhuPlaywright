@@ -28,3 +28,12 @@ than being parsed as PowerShell syntax. For example:
 npm test -- --grep "@regression" --list
 npm test -- --grep-invert "@smoke" --list
 ```
+
+## Debugging tools
+
+1. **UI Mode**: I use it when I want to run a test while working on it and see the
+   browser and steps together. It showed me which test step failed.
+2. **`--debug` / Inspector**: I use it when I need to pause a test and check what the
+   page or a locator is doing. It showed the current page and let me step through actions.
+3. **Trace Viewer**: I use it after a failed run, especially if it happened in CI. It
+   showed the action timeline and a snapshot of the page around each action.
