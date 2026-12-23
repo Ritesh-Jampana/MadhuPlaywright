@@ -26,6 +26,16 @@ test('dismiss error message', async ({ page }) => {
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce1');
   await expect(loginPage.locators.errorMessage).toBeVisible();
-  await loginPage.locators.crossIconOnErrorMessage.click();
+  await loginPage.locators.errorCloseButton.click();
   await expect(loginPage.locators.errorMessage).toBeHidden();
+});
+
+test('locked-out user sees an error', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.goto();
+  await loginPage.login('locked_out_user', 'secret_sauce');
+  await expect(loginPage.locators.errorMessage).toContainText(
+    'Sorry, this user has been locked out',
+  );
 });

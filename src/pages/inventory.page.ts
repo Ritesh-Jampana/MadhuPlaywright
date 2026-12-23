@@ -6,16 +6,17 @@ export type SortOption =
 
 export class InventoryPage {
   public readonly locators: InventoryPageLocators;
+
   constructor(page: Page) {
     this.locators = new InventoryPageLocators(page);
   }
 
-  async addBackPackToCart(): Promise<void> {
-    await this.locators.addBackPackButton.click();
+  async addBackpackToCart(): Promise<void> {
+    await this.locators.addBackpackButton.click();
   }
 
-  async removeBackPackFromCart(): Promise<void> {
-    await this.locators.removeBackPackButton.click();
+  async removeBackpackFromCart(): Promise<void> {
+    await this.locators.removeBackpackButton.click();
   }
 
   async logout(): Promise<void> {
@@ -24,10 +25,10 @@ export class InventoryPage {
   }
 
   async sortProductsBy(option: SortOption): Promise<void> {
-    await this.locators.sortDropDown.selectOption({ label: option });
+    await this.locators.sortDropdown.selectOption({ label: option });
   }
 
   async openCart(): Promise<void> {
-    await this.locators.cartButton.click();
+    await this.locators.cartLink.click();
   }
 }
