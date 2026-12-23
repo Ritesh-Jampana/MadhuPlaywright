@@ -65,7 +65,7 @@ test('complete purchase flow', async ({ page }) => {
   await inventoryPage.gotoCartAndCheckout();
   const checkoutPage = new CheckoutPage(page);
   await checkoutPage.fillCheckoutForm('Madhu', 'Kumar', '12345');
-  await checkoutPage.verifyCheckoutSummaryIsVisible();
+  await expect(checkoutPage.locators.checkoutSummary).toBeVisible();
   await checkoutPage.clickFinishButton();
-  await checkoutPage.verifyThankYouMessageIsVisible();
+  await expect(checkoutPage.locators.thankYouMessage).toBeVisible();
 });

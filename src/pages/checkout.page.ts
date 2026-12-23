@@ -1,4 +1,4 @@
-import { Page } from '@playwright/test';
+import type { Page } from '@playwright/test';
 import { CheckoutPageLocators } from '../locators/checkout.locators';
 
 export class CheckoutPage {
@@ -14,15 +14,7 @@ export class CheckoutPage {
     await this.locators.continueButton.click();
   }
 
-  async verifyCheckoutSummaryIsVisible(): Promise<void> {
-    await this.locators.checkoutSummary.waitFor({ state: 'visible' });
-  }
-
   async clickFinishButton(): Promise<void> {
     await this.locators.finishButton.click();
-  }
-
-  async verifyThankYouMessageIsVisible(): Promise<void> {
-    await this.locators.thankYouMessage.waitFor({ state: 'visible' });
   }
 }

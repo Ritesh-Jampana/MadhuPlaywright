@@ -10,6 +10,7 @@ export class InventoryPageLocators {
   readonly sortButton: Locator;
   readonly productPrices: Locator;
   readonly checkoutButton: Locator;
+  readonly title: Locator;
 
   constructor(page: Page) {
     this.menuButton = page.getByRole('button', { name: 'Open Menu' });
@@ -21,5 +22,6 @@ export class InventoryPageLocators {
     this.sortButton = page.getByRole('combobox', { name: 'Sort products' });
     this.productPrices = page.getByTestId('inventory-item-price');
     this.checkoutButton = page.getByRole('button', { name: 'checkout' });
+    this.title = page.getByTestId('title');
   }
 }
