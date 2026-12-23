@@ -8,11 +8,24 @@ export class InventoryPage {
   }
 
   async addBackPackToCart(): Promise<void> {
-    await this.locators.backPackButton.click();
+    await this.locators.addBackPackButton.click();
+  }
+
+  async removeBackPackFromCart(): Promise<void> {
+    await this.locators.removeBackPackButton.click();
   }
 
   async logout(): Promise<void> {
     await this.locators.menuButton.click();
     await this.locators.logoutButton.click();
+  }
+
+  async sortProductsBy(label: string): Promise<void> {
+    await this.locators.sortButton.selectOption(label);
+  }
+
+  async gotoCartAndCheckout(): Promise<void> {
+    await this.locators.cartButton.click();
+    await this.locators.checkoutButton.click();
   }
 }

@@ -5,11 +5,13 @@ export class LoginPageLocators {
   readonly password: Locator;
   readonly loginButton: Locator;
   readonly errorMessage: Locator;
+  readonly crossIconOnErrorMessage: Locator;
 
   constructor(page: Page) {
     this.username = page.getByPlaceholder('Username');
     this.password = page.getByPlaceholder('Password');
     this.loginButton = page.getByRole('button', { name: 'Login' });
     this.errorMessage = page.getByTestId('error');
+    this.crossIconOnErrorMessage = page.getByRole('button', { name: 'Dismiss error' });
   }
 }
