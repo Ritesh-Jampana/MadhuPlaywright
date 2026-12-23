@@ -31,17 +31,20 @@ npm test -- --grep-invert "@smoke" --list
 
 ## Debugging tools
 
-1. **UI Mode**: I use it when I want to run a test while working on it and see the
-   browser and steps together. It showed me which test step failed.
-2. **`--debug` / Inspector**: I use it when I need to pause a test and check what the
-   page or a locator is doing. It showed the current page and let me step through actions.
-3. **Trace Viewer**: I use it after a failed run, especially if it happened in CI. It
-   showed the action timeline and a snapshot of the page around each action.
-
-## tools
-
 **UI Mode**: it opens in UI playwright window where i can select the test to run
 
 **Inspector**: I can inspect the element by using pick locator to see if the element changed and suggest option by playwright
 
 **Trace**: I can see each action step by step, with a snapshot of the page before and after, plus network and console. It's not a video; I can inspect the DOM in the snapshots.
+
+**Test passes locally, fails in CI. My first 3 steps:**
+
+1. Download the `playwright-report` artifact from the CI run and open it with `npx playwright show-report`. Open the failed test's trace from the report.
+2. Compare what differs in CI: headless mode, browser and OS, workers, retries, timing, `BASE_URL`, and test data.
+3. Reproduce with CI settings in PowerShell:
+
+   ```powershell
+   $env:CI = 'true'
+   npm test -- --workers=1
+   Remove-Item Env:CI
+   ```
