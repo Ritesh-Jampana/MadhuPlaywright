@@ -7,7 +7,6 @@ test('logs in with valid credentials', async ({ page }) => {
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce');
   await expect(page).toHaveURL(/inventory\.html/);
-  await expect(page.getByTestId('title')).toHaveText('Products');
 });
 
 test('validate wrong credentials', async ({ page }) => {

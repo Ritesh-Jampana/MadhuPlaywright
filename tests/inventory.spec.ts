@@ -57,7 +57,6 @@ test('sort products by price', async ({ page }) => {
 
 test('complete purchase flow', async ({ page }) => {
   const loginPage = new LoginPage(page);
-
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce');
   const inventoryPage = new InventoryPage(page);
@@ -66,7 +65,7 @@ test('complete purchase flow', async ({ page }) => {
   await inventoryPage.gotoCartAndCheckout();
   const checkoutPage = new CheckoutPage(page);
   await checkoutPage.fillCheckoutForm('Madhu', 'Kumar', '12345');
-  await expect(page.getByTestId('checkout-summary-container')).toBeVisible();
+  await checkoutPage.verifyCheckoutSummaryIsVisible();
   await checkoutPage.clickFinishButton();
-  await expect(page.getByText('THANK YOU FOR YOUR ORDER')).toBeVisible();
+  await checkoutPage.verifyThankYouMessageIsVisible();
 });
