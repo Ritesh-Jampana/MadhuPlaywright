@@ -4,7 +4,7 @@ import { CartPage } from '../src/pages/cart.page';
 import { CheckoutPage } from '../src/pages/checkout.page';
 import { LoginPage } from '../src/pages/login.page';
 
-test('add back pack to the cart', { tag: '@smoke' }, async ({ page }) => {
+test('add backpack to the cart', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -56,7 +56,7 @@ test('sort products by price high to low', { tag: ['@regression'] }, async ({ pa
   await expect(inventoryPage.locators.productPrices.first()).toHaveText('$49.99');
 });
 
-test('complete purchase flow', { tag: '@smoke' }, async ({ page }) => {
+test('complete purchase flow', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce');

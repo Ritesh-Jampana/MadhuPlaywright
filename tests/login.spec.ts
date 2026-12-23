@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { InventoryPage } from '../src/pages/inventory.page';
 import { LoginPage } from '../src/pages/login.page';
 
-test('logs in with valid credentials', { tag: '@smoke' }, async ({ page }) => {
+test('logs in with valid credentials', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -12,7 +12,7 @@ test('logs in with valid credentials', { tag: '@smoke' }, async ({ page }) => {
   await expect(page).toHaveURL(/inventory\.html/);
 });
 
-test('validate wrong credentials', async ({ page }) => {
+test('wrong password shows an error', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -20,7 +20,7 @@ test('validate wrong credentials', async ({ page }) => {
   await expect(loginPage.locators.errorMessage).toContainText('Username and password do not match');
 });
 
-test('dismiss error message', async ({ page }) => {
+test('dismiss error message', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -30,7 +30,7 @@ test('dismiss error message', async ({ page }) => {
   await expect(loginPage.locators.errorMessage).toBeHidden();
 });
 
-test('locked-out user sees an error', async ({ page }) => {
+test('locked-out user sees an error', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
