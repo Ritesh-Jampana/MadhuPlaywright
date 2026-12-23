@@ -17,4 +17,10 @@ export class LoginPage {
     await this.locators.password.fill(password);
     await this.locators.loginButton.click();
   }
+
+  /** Logs in with credentials that should be rejected, and waits for the error message. */
+  async invalidLogin(username: string, password: string): Promise<void> {
+    await this.login(username, password);
+    await this.locators.errorMessage.waitFor({ state: 'visible' });
+  }
 }
