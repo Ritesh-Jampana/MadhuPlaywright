@@ -4,7 +4,7 @@ import { CartPage } from '../src/pages/cart.page';
 import { CheckoutPage } from '../src/pages/checkout.page';
 import { LoginPage } from '../src/pages/login.page';
 
-test('add back pack to the cart', async ({ page }) => {
+test('add back pack to the cart', { tag: '@smoke' }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -14,7 +14,7 @@ test('add back pack to the cart', async ({ page }) => {
   await expect(inventoryPage.locators.cartBadge).toHaveText('1');
 });
 
-test('logout from the application', async ({ page }) => {
+test('logout from the application', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -24,7 +24,7 @@ test('logout from the application', async ({ page }) => {
   await expect(loginPage.locators.loginButton).toBeVisible();
 });
 
-test('empty the cart', async ({ page }) => {
+test('empty the cart', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -36,7 +36,7 @@ test('empty the cart', async ({ page }) => {
   await expect(inventoryPage.locators.cartBadge).toBeHidden();
 });
 
-test('sort products by price low to high', async ({ page }) => {
+test('sort products by price low to high', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -46,7 +46,7 @@ test('sort products by price low to high', async ({ page }) => {
   await expect(inventoryPage.locators.productPrices.first()).toHaveText('$7.99');
 });
 
-test('sort products by price high to low', async ({ page }) => {
+test('sort products by price high to low', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -56,7 +56,7 @@ test('sort products by price high to low', async ({ page }) => {
   await expect(inventoryPage.locators.productPrices.first()).toHaveText('$49.99');
 });
 
-test('complete purchase flow', async ({ page }) => {
+test('complete purchase flow', { tag: '@smoke' }, async ({ page }) => {
   const loginPage = new LoginPage(page);
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce');

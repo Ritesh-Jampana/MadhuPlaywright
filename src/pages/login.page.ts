@@ -17,4 +17,8 @@ export class LoginPage {
     await this.locators.password.fill(password);
     await this.locators.loginButton.click();
   }
+
+  async dismissError(): Promise<void> {
+    await this.locators.errorCloseButton.click();
+  }
 }
