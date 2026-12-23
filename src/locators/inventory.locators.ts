@@ -7,7 +7,7 @@ export class InventoryPageLocators {
   readonly removeBackPackButton: Locator;
   readonly cartButton: Locator;
   readonly cartBadge: Locator;
-  readonly sortButton: Locator;
+  readonly sortDropDown: Locator;
   readonly productPrices: Locator;
   readonly title: Locator;
 
@@ -18,7 +18,7 @@ export class InventoryPageLocators {
     this.removeBackPackButton = page.getByTestId('remove-sauce-labs-backpack');
     this.cartButton = page.getByTestId('shopping-cart-link');
     this.cartBadge = page.getByTestId('shopping-cart-badge');
-    this.sortButton = page.getByRole('combobox', { name: 'Sort products' });
+    this.sortDropDown = page.getByRole('combobox', { name: 'Sort products' });
     this.productPrices = page.getByTestId('inventory-item-price');
     this.title = page.getByTestId('title');
   }

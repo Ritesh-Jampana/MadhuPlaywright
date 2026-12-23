@@ -1,6 +1,9 @@
 import type { Page } from '@playwright/test';
 import { InventoryPageLocators } from '../locators/inventory.locators';
 
+export type SortOption =
+  'Name (A to Z)' | 'Name (Z to A)' | 'Price (low to high)' | 'Price (high to low)';
+
 export class InventoryPage {
   public readonly locators: InventoryPageLocators;
   constructor(page: Page) {
@@ -20,8 +23,8 @@ export class InventoryPage {
     await this.locators.logoutButton.click();
   }
 
-  async sortProductsBy(label: string): Promise<void> {
-    await this.locators.sortButton.selectOption(label);
+  async sortProductsBy(option: SortOption): Promise<void> {
+    await this.locators.sortDropDown.selectOption({ label: option });
   }
 
   async openCart(): Promise<void> {

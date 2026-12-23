@@ -46,7 +46,7 @@ test('empty the cart', async ({ page }) => {
   await expect(inventoryPage.locators.cartBadge).toBeHidden();
 });
 
-test('sort products by price', async ({ page }) => {
+test('sort products by price low to high', async ({ page }) => {
   const loginPage = new LoginPage(page);
 
   await loginPage.goto();
@@ -72,4 +72,14 @@ test('complete purchase flow', async ({ page }) => {
   await expect(checkoutPage.locators.checkoutSummary).toBeVisible();
   await checkoutPage.clickFinishButton();
   await expect(checkoutPage.locators.thankYouMessage).toBeVisible();
+});
+
+test('sort products by price high to low', async ({ page }) => {
+  const loginPage = new LoginPage(page);
+
+  await loginPage.goto();
+  await loginPage.login('standard_user', 'secret_sauce');
+  const inventoryPage = new InventoryPage(page);
+  await inventoryPage.sortProductsBy('Price (high to low)');
+  await expect(inventoryPage.locators.productPrices.first()).toHaveText('$49.99');
 });
