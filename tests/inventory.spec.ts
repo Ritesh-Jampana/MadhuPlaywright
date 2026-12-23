@@ -1,6 +1,7 @@
 import test, { expect } from '@playwright/test';
 import { LoginPage } from '../src/pages/login.page';
 import { InventoryPage } from '../src/pages/inventory.page';
+import { CartPage } from '../src/pages/cart.page';
 import { CheckoutPage } from '../src/pages/checkout.page';
 
 test('locked-out user sees an error', async ({ page }) => {
@@ -62,7 +63,10 @@ test('complete purchase flow', async ({ page }) => {
   const inventoryPage = new InventoryPage(page);
   await inventoryPage.addBackPackToCart();
   await expect(inventoryPage.locators.cartBadge).toHaveText('1');
-  await inventoryPage.gotoCartAndCheckout();
+  await inventoryPage.openCart();
+  const cartPage = new CartPage(page);
+  await expect(cartPage.locators.cartItems).toHaveCount(1);
+  await cartPage.checkout();
   const checkoutPage = new CheckoutPage(page);
   await checkoutPage.fillCheckoutForm('Madhu', 'Kumar', '12345');
   await expect(checkoutPage.locators.checkoutSummary).toBeVisible();

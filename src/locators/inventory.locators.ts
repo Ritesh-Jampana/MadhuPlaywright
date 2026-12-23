@@ -9,7 +9,6 @@ export class InventoryPageLocators {
   readonly cartBadge: Locator;
   readonly sortButton: Locator;
   readonly productPrices: Locator;
-  readonly checkoutButton: Locator;
   readonly title: Locator;
 
   constructor(page: Page) {
@@ -21,7 +20,6 @@ export class InventoryPageLocators {
     this.cartBadge = page.getByTestId('shopping-cart-badge');
     this.sortButton = page.getByRole('combobox', { name: 'Sort products' });
     this.productPrices = page.getByTestId('inventory-item-price');
-    this.checkoutButton = page.getByRole('button', { name: 'checkout' });
     this.title = page.getByTestId('title');
   }
 }

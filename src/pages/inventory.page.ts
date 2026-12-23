@@ -24,8 +24,7 @@ export class InventoryPage {
     await this.locators.sortButton.selectOption(label);
   }
 
-  async gotoCartAndCheckout(): Promise<void> {
+  async openCart(): Promise<void> {
     await this.locators.cartButton.click();
-    await this.locators.checkoutButton.click();
   }
 }
