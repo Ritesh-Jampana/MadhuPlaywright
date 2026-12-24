@@ -29,7 +29,7 @@ const invalidPrices = [
 ];
 
 for (const price of invalidPrices) {
-  test(`toCents rejects "${price}"`, { tag: ['@regression'] }, () => {
+  test(`toCents rejects "${price}"`, { tag: ['@unit'] }, () => {
     expect(() => toCents(price)).toThrow(`Invalid price: ${price}`);
   });
 }
