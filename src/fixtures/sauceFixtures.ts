@@ -1,4 +1,4 @@
-import { test as base } from '@playwright/test';
+import { expect, test as base } from '@playwright/test';
 import { InventoryPage } from '../pages/inventory.page';
 import { LoginPage } from '../pages/login.page';
 import { CartPage } from '../pages/cart.page';
@@ -32,6 +32,7 @@ export const test = base.extend<SauceFixtures>({
   loggedInInventory: async ({ loginPage, inventoryPage }, use) => {
     await loginPage.goto();
     await loginPage.login('standard_user', 'secret_sauce');
+    await expect(inventoryPage.locators.title).toHaveText('Products');
     await use(inventoryPage);
   },
 });

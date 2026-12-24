@@ -1,5 +1,4 @@
 import { expect, test } from '../src/fixtures/sauceFixtures';
-import { LoginPage } from '../src/pages/login.page';
 
 test(
   'logs in with valid credentials',
@@ -12,15 +11,13 @@ test(
   },
 );
 
-test('wrong password shows an error', { tag: ['@regression'] }, async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('wrong password shows an error', { tag: ['@regression'] }, async ({ loginPage }) => {
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce1');
   await expect(loginPage.locators.errorMessage).toContainText('Username and password do not match');
 });
 
-test('dismiss error message', { tag: ['@regression'] }, async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('dismiss error message', { tag: ['@regression'] }, async ({ loginPage }) => {
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce1');
   await expect(loginPage.locators.errorMessage).toBeVisible();
@@ -28,8 +25,7 @@ test('dismiss error message', { tag: ['@regression'] }, async ({ page }) => {
   await expect(loginPage.locators.errorMessage).toBeHidden();
 });
 
-test('locked-out user sees an error', { tag: ['@regression'] }, async ({ page }) => {
-  const loginPage = new LoginPage(page);
+test('locked-out user sees an error', { tag: ['@regression'] }, async ({ loginPage }) => {
   await loginPage.goto();
   await loginPage.login('locked_out_user', 'secret_sauce');
   await expect(loginPage.locators.errorMessage).toContainText(
