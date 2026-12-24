@@ -1,10 +1,8 @@
 import { randomUUID } from 'node:crypto';
 import { expect, test } from '@playwright/test';
+import { loginResponseSchema, noteResponseSchema } from './schemas/notes.schemas';
 
 const API_URL = 'https://practice.expandtesting.com/notes/api';
-
-type LoginBody = { data: { token: string } };
-type NoteBody = { data: { id: string; title: string; completed: boolean } };
 
 test('user can create, read, update and delete a note', { tag: ['@api'] }, async ({ request }) => {
   const user = {
@@ -20,7 +18,7 @@ test('user can create, read, update and delete a note', { tag: ['@api'] }, async
     data: { email: user.email, password: user.password },
   });
   expect(loginResponse.status()).toBe(200);
-  const loginBody = (await loginResponse.json()) as LoginBody;
+  const loginBody = loginResponseSchema.parse(await loginResponse.json());
   const headers = { 'x-auth-token': loginBody.data.token };
 
   // 3. create a note: request.post(url, { headers, data: {...} }), then save its id
@@ -29,7 +27,7 @@ test('user can create, read, update and delete a note', { tag: ['@api'] }, async
     headers,
   });
   expect(noteResponse.status()).toBe(200);
-  const noteBody = (await noteResponse.json()) as NoteBody;
+  const noteBody = noteResponseSchema.parse(await noteResponse.json());
   const noteId = noteBody.data.id;
   // 4. read it: check the title
   const idResponse = await request.get(`${API_URL}/notes/${noteId}`, { headers });
