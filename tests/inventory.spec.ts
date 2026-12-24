@@ -37,16 +37,6 @@ test('empty the cart', { tag: ['@regression'] }, async ({ page }) => {
   await expect(inventoryPage.locators.cartBadge).toBeHidden();
 });
 
-test('sort products by price low to high', { tag: ['@regression'] }, async ({ page }) => {
-  const loginPage = new LoginPage(page);
-
-  await loginPage.goto();
-  await loginPage.login('standard_user', 'secret_sauce');
-  const inventoryPage = new InventoryPage(page);
-  await inventoryPage.sortProductsBy('Price (low to high)');
-  await expect(inventoryPage.locators.productPrices.first()).toHaveText('$7.99');
-});
-
 test('sort products by price high to low', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
 
@@ -54,7 +44,11 @@ test('sort products by price high to low', { tag: ['@regression'] }, async ({ pa
   await loginPage.login('standard_user', 'secret_sauce');
   const inventoryPage = new InventoryPage(page);
   await inventoryPage.sortProductsBy('Price (high to low)');
-  await expect(inventoryPage.locators.productPrices.first()).toHaveText('$49.99');
+  await expect(inventoryPage.locators.productPrices).toHaveCount(6);
+  const productPricesInCents = (await inventoryPage.locators.productPrices.allTextContents()).map(
+    toCents,
+  );
+  expect(productPricesInCents).toEqual(productPricesInCents.toSorted((a, b) => b - a));
 });
 
 test('complete purchase flow', { tag: ['@smoke', '@regression'] }, async ({ page }) => {

@@ -10,7 +10,7 @@ const validPrices = [
 ];
 
 for (const { price, cents } of validPrices) {
-  test(`toCents converts "${price}" to ${cents}`, { tag: ['@regression'] }, () => {
+  test(`toCents converts "${price}" to ${cents}`, { tag: ['@unit'] }, () => {
     expect(toCents(price)).toBe(cents);
   });
 }
