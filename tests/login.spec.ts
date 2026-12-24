@@ -1,20 +1,19 @@
-import { expect, test } from '@playwright/test';
-import { InventoryPage } from '../src/pages/inventory.page';
+import { expect, test } from '../src/fixtures/sauceFixtures';
 import { LoginPage } from '../src/pages/login.page';
 
-test('logs in with valid credentials', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
-  const loginPage = new LoginPage(page);
-
-  await loginPage.goto();
-  await loginPage.login('standard_user', 'secret_sauce');
-  const inventoryPage = new InventoryPage(page);
-  await expect(inventoryPage.locators.title).toHaveText('Products');
-  await expect(page).toHaveURL(/inventory\.html/);
-});
+test(
+  'logs in with valid credentials',
+  { tag: ['@smoke', '@regression'] },
+  async ({ page, loginPage, inventoryPage }) => {
+    await loginPage.goto();
+    await loginPage.login('standard_user', 'secret_sauce');
+    await expect(inventoryPage.locators.title).toHaveText('Products');
+    await expect(page).toHaveURL(/inventory\.html/);
+  },
+);
 
 test('wrong password shows an error', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
-
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce1');
   await expect(loginPage.locators.errorMessage).toContainText('Username and password do not match');
@@ -22,7 +21,6 @@ test('wrong password shows an error', { tag: ['@regression'] }, async ({ page })
 
 test('dismiss error message', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
-
   await loginPage.goto();
   await loginPage.login('standard_user', 'secret_sauce1');
   await expect(loginPage.locators.errorMessage).toBeVisible();
@@ -32,7 +30,6 @@ test('dismiss error message', { tag: ['@regression'] }, async ({ page }) => {
 
 test('locked-out user sees an error', { tag: ['@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
-
   await loginPage.goto();
   await loginPage.login('locked_out_user', 'secret_sauce');
   await expect(loginPage.locators.errorMessage).toContainText(
