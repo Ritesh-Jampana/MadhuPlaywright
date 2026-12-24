@@ -3,6 +3,7 @@ import { InventoryPage } from '../src/pages/inventory.page';
 import { CartPage } from '../src/pages/cart.page';
 import { CheckoutPage } from '../src/pages/checkout.page';
 import { LoginPage } from '../src/pages/login.page';
+import { toCents } from '../src/utils/price';
 
 test('add backpack to the cart', { tag: ['@smoke', '@regression'] }, async ({ page }) => {
   const loginPage = new LoginPage(page);
@@ -73,3 +74,21 @@ test('complete purchase flow', { tag: ['@smoke', '@regression'] }, async ({ page
   await checkoutPage.finish();
   await expect(checkoutPage.locators.thankYouMessage).toBeVisible();
 });
+
+test(
+  'sort products by price low to high and compare with sorted list',
+  { tag: ['@regression'] },
+  async ({ page }) => {
+    const loginPage = new LoginPage(page);
+
+    await loginPage.goto();
+    await loginPage.login('standard_user', 'secret_sauce');
+    const inventoryPage = new InventoryPage(page);
+    await inventoryPage.sortProductsBy('Price (low to high)');
+    await expect(inventoryPage.locators.productPrices).toHaveCount(6);
+    const productPricesInCents = (await inventoryPage.locators.productPrices.allTextContents()).map(
+      toCents,
+    );
+    expect(productPricesInCents).toEqual(productPricesInCents.toSorted((a, b) => a - b));
+  },
+);
