@@ -1,7 +1,7 @@
 import type { Page } from '@playwright/test';
 import { LoginPageLocators } from '../locators/login.locators';
 
-export type sauceUsername =
+export type SauceUser =
   'standard_user' | 'locked_out_user' | 'problem_user' | 'performance_glitch_user';
 
 export class LoginPage {
@@ -15,7 +15,7 @@ export class LoginPage {
     await this.page.goto('/');
   }
 
-  async login(username: sauceUsername, password: string): Promise<void> {
+  async login(username: SauceUser, password: string): Promise<void> {
     await this.locators.username.fill(username);
     await this.locators.password.fill(password);
     await this.locators.loginButton.click();
