@@ -11,7 +11,7 @@ export class LoginPageLocators {
     this.username = page.getByPlaceholder('Username');
     this.password = page.getByPlaceholder('Password');
     this.loginButton = page.getByRole('button', { name: 'Login' });
-    this.errorMessage = page.getByTestId('error');
+    this.errorMessage = page.getByTestId('login-container').getByRole('alert');
     this.errorCloseButton = page.getByRole('button', { name: 'Dismiss error' });
   }
 }

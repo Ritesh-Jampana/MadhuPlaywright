@@ -9,7 +9,6 @@ test('health check says the API is running', { tag: ['@api'] }, async ({ request
   expect(await response.json()).toMatchObject({ success: true, message: 'Notes API is Running' });
 });
 
-// 2. notes cannot be read without a login
 test('notes cannot be read without a login', { tag: ['@api'] }, async ({ request }) => {
   const response = await request.get(`${API_URL}/notes`);
 
@@ -20,7 +19,6 @@ test('notes cannot be read without a login', { tag: ['@api'] }, async ({ request
   });
 });
 
-// 3. login fails with a wrong password
 test('login fails with a wrong password', { tag: ['@api'] }, async ({ request }) => {
   const response = await request.post(`${API_URL}/users/login`, {
     data: { email: 'nobody@example.com', password: 'wrong-password' },
@@ -32,10 +30,9 @@ test('login fails with a wrong password', { tag: ['@api'] }, async ({ request })
   });
 });
 
-// 4. login fails with a badly formed email
 test('login fails with a badly formed email', { tag: ['@api'] }, async ({ request }) => {
   const response = await request.post(`${API_URL}/users/login`, {
-    data: { email: 'wrong-password', password: '...' },
+    data: { email: 'not-an-email', password: 'wrong-password' },
   });
   expect(response.status()).toBe(400);
   expect(await response.json()).toMatchObject({
