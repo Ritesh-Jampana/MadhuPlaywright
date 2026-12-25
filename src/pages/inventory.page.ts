@@ -15,6 +15,10 @@ export class InventoryPage {
     await this.locators.addBackpackButton.click();
   }
 
+  async addBikeLightToCart(): Promise<void> {
+    await this.locators.addBikeLightButton.click();
+  }
+
   async removeBackpackFromCart(): Promise<void> {
     await this.locators.removeBackpackButton.click();
   }

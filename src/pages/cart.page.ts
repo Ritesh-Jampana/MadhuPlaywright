@@ -11,4 +11,8 @@ export class CartPage {
   async checkout(): Promise<void> {
     await this.locators.checkoutButton.click();
   }
+
+  async removeBackpackFromCart(): Promise<void> {
+    await this.locators.removeBackpackButton.click();
+  }
 }
