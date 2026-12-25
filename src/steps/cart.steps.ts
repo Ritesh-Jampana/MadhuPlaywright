@@ -11,6 +11,6 @@ When('I add the backpack to the cart', async ({ loggedInInventory }) => {
   await loggedInInventory.addBackpackToCart();
 });
 
-Then('the cart badge shows {string}', async ({ loggedInInventory }, arg) => {
-  await expect(loggedInInventory.locators.cartBadge).toHaveText(arg);
+Then('the cart badge shows {string}', async ({ loggedInInventory }, count: string) => {
+  await expect(loggedInInventory.locators.cartBadge).toHaveText(count);
 });
