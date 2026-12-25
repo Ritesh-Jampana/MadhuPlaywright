@@ -10,7 +10,7 @@ if (existsSync('.env')) {
   process.loadEnvFile('.env');
 }
 const bddTestDir = defineBddConfig({
-  features: 'features/*.feature',
+  features: 'src/features/*.feature',
   steps: ['src/steps/*.steps.ts', 'src/fixtures/bddFixtures.ts'],
 });
 /**
