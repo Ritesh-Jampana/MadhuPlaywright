@@ -8,6 +8,7 @@ export class CheckoutPageLocators {
   readonly finishButton: Locator;
   readonly checkoutSummary: Locator;
   readonly thankYouMessage: Locator;
+  readonly errorMessage: Locator;
 
   constructor(page: Page) {
     this.firstName = page.getByPlaceholder('First Name');
@@ -17,5 +18,6 @@ export class CheckoutPageLocators {
     this.finishButton = page.getByRole('button', { name: 'Finish' });
     this.checkoutSummary = page.getByTestId('checkout-summary-container');
     this.thankYouMessage = page.getByRole('heading', { name: 'Thank you for your order!' });
+    this.errorMessage = page.getByRole('alert');
   }
 }
