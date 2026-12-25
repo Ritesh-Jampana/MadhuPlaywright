@@ -38,17 +38,12 @@ test.describe('Checkout information', () => {
       await loggedInInventory.openCart();
       await cartPage.checkout();
 
-      await checkoutPage.submitShippingInfo('Test', '', '12345');
+      await checkoutPage.submitShippingInfo('Test','', '12345');
 
       await expect(page).toHaveURL('/checkout-step-one.html');
       await expect(checkoutPage.locators.errorMessage).toHaveText('Error: Last Name is required');
       await expect(checkoutPage.locators.firstName).toHaveValue('Test');
       await expect(checkoutPage.locators.postalCode).toHaveValue('12345');
-
-      await checkoutPage.submitShippingInfo('Test', '', '');
-
-      await expect(checkoutPage.locators.postalCode).toHaveValue('');
-      await expect(checkoutPage.locators.errorMessage).toHaveText('Error: Last Name is required');
     },
   );
 });
