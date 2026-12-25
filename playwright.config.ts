@@ -1,5 +1,6 @@
 import { existsSync } from 'node:fs';
 import { defineConfig, devices } from '@playwright/test';
+import { defineBddConfig } from 'playwright-bdd';
 
 /**
  * Local overrides live in .env (git-ignored, see .env.example).
@@ -8,7 +9,10 @@ import { defineConfig, devices } from '@playwright/test';
 if (existsSync('.env')) {
   process.loadEnvFile('.env');
 }
-
+const bddTestDir = defineBddConfig({
+  features: 'features/*.feature',
+  steps: ['src/steps/*.steps.ts', 'src/fixtures/bddFixtures.ts'],
+});
 /**
  * See https://playwright.dev/docs/test-configuration.
  */
@@ -53,6 +57,12 @@ export default defineConfig({
     {
       name: 'webkit',
       use: { ...devices['Desktop Safari'] },
+    },
+
+    {
+      name: 'bdd',
+      testDir: bddTestDir,
+      use: { ...devices['Desktop Chrome'] },
     },
 
     /* Test against mobile viewports. */

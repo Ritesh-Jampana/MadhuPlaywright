@@ -33,6 +33,7 @@ test('user can create, read, update and delete a note', { tag: ['@api'] }, async
   expect(idResponse.status()).toBe(200);
   const readNote = noteResponseSchema.parse(await idResponse.json());
   expect(readNote.data.id).toBe(noteId);
+  expect(readNote.data.title).toBe('Test Note');
 
   const updateResponse = await request.patch(`${API_URL}/notes/${noteId}`, {
     data: { completed: true },

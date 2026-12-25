@@ -57,7 +57,7 @@ test(
 );
 
 test(
-  'sort products by price low to high and compare with sorted list',
+  'sort products by price low to high',
   { tag: ['@regression'] },
   async ({ loggedInInventory }) => {
     await loggedInInventory.sortProductsBy('Price (low to high)');

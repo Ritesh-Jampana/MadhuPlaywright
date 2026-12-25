@@ -24,5 +24,6 @@ export const noteResponseSchema = z.object({
     completed: z.boolean(),
     created_at: z.iso.datetime(),
     updated_at: z.iso.datetime(),
+    user_id: z.string(),
   }),
 });
